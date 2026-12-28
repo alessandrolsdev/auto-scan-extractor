@@ -29,7 +29,7 @@ Este projeto resolve o problema da digitação manual de boletos em sistemas de 
 * **Lógica Híbrida (Regex + Posicional):** Usa Regex para a extração rápida (Modo 1) e uma lógica de *fallback* baseada em coordenadas (Modo 2) para boletos difíceis.
 * **Pré-processamento de Imagem:** Utiliza `OpenCV` para aplicar filtros (binarização, redimensionamento) em imagens antes do OCR, melhorando drasticamente a precisão.
 * **Arquitetura Modular (MVC/Serviços):** O código é limpo e separado em responsabilidades (GUI, Lógica de Extração, Processador de Arquivos, Configuração).
-* **Empacotamento `.exe`:** Configurado com `PyInstaller` para gerar um executável único que embute o Tesseract e todas as dependências, sem necessidade de instalação.
+* **Executável `.exe`:** A release traz um executável gerado com `PyInstaller`, que embute o Tesseract e todas as dependências, sem necessidade de instalação.
 * **Testes Unitários:** A lógica de extração é coberta por testes `pytest`, garantindo que futuras mudanças não quebrem o código.
 
 ## 🛠️ Tecnologias Utilizadas
@@ -53,7 +53,7 @@ Este projeto resolve o problema da digitação manual de boletos em sistemas de 
 
 ### 1. Pré-requisitos (Para o Executável `.exe`)
 
-* Nenhum! Basta baixar o `.zip` da seção **[Releases](https://github.com/alessandrolsdev/AutoScanExtractor/releases)** e executar. O Tesseract já está incluído.
+* Nenhum! Basta baixar o `.zip` da seção **[Releases](https://github.com/alessandrolsdev/auto-scan-extractor/releases)** e executar. O Tesseract já está incluído.
 
 ### 2. Pré-requisitos (Para Rodar Localmente - Desenvolvimento)
 
@@ -68,11 +68,11 @@ Você **precisa** ter o Tesseract OCR Engine instalado no seu sistema (o script 
 
 1.  Clone o repositório:
     ```bash
-    git clone https://github.com/alessandrolsdev/AutoScanExtractor.git
+    git clone https://github.com/alessandrolsdev/auto-scan-extractor.git
     ```
 2.  Navegue até a pasta do projeto:
     ```bash
-    cd AutoScanExtractor
+    cd auto-scan-extractor
     ```
 3.  (Recomendado) Crie um ambiente virtual:
     ```bash
@@ -96,7 +96,7 @@ python main.py
 ```
 ### 5. Gerando o Executável (.exe)
 
-Este projeto está configurado para ser compilado com PyInstaller usando um arquivo .spec que lida com todas as dependências complexas (incluindo o Tesseract).
+O executável é gerado com PyInstaller. O arquivo `AutoScanExtractor.spec`, que embute o Tesseract, não está versionado: para repetir o build da release é preciso criar o seu.
 
 Garanta que o PyInstaller está instalado:
 
@@ -104,7 +104,7 @@ Garanta que o PyInstaller está instalado:
 
 pip install pyinstaller
 ```
-Execute o PyInstaller apontando para o arquivo de especificação:
+Com o seu `.spec` criado, execute:
 
 ```bash
 
@@ -116,7 +116,7 @@ O executável final e suas dependências estarão na pasta dist/.
 
 O projeto foi refatorado para seguir padrões de arquitetura limpa, separando responsabilidades:
 ```bash
-/AutoScanExtractor
+/auto-scan-extractor
 |
 +-- /assets           # Ícones da GUI e imagens do README
 +-- /tests            # Testes unitários do Pytest
@@ -130,13 +130,13 @@ O projeto foi refatorado para seguir padrões de arquitetura limpa, separando re
 +-- gui.py            # Todo o código da GUI (Classes App e ExtractorService)
 +-- main.py           # Ponto de entrada (inicia o app)
 |
-+-- AutoScanExtractor.spec # Arquivo de build do PyInstaller
 +-- .gitignore        # Ignora arquivos de build, cache e .xlsx
 +-- README.md         # Este arquivo
 +-- requirements.txt  # Lista de dependências Python
 +-- LICENSE           # Licença MIT do projeto
 ```
-📝 Licença
-Este projeto está sob a licença MIT.
+### 📝 Licença
+
+Este projeto está sob a licença MIT. Consulte [LICENSE](LICENSE).
 
 Feito por **Alessandro Lima da Silva** ([@alessandrolsdev](https://github.com/alessandrolsdev))
